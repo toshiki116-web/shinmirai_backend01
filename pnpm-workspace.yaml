@@ -29,6 +29,8 @@ overrides:
   # 以下は依存先が版を固定していて、通常の更新では修正版にならないものへの対処（2026-11 security-check）
   # deepmerge-ts: @prisma/config@6.19.3 が 7.1.5 に固定（CVE-2026-40345, 修正 8.0.0）
   deepmerge-ts@7.1.5: 8.0.0
+  # effect: @prisma/config@6.19.3 が 3.21.0 に固定（CVE-2026-121707 ReDoS, 修正 3.22.1）。Prisma 7.10.1 も 3.20.0 固定のため上書きで対処
+  effect@3.21.0: 3.22.5
   # glob: @nestjs/cli@11 が ^13 を要求（CVE-2026-118773, 修正 14.0.2）。開発時のみ使用
   glob@13: ^14.0.6
   # minimatch: @ts-morph/common@0.27（shadcn 経由）と glob@13 が ^10 を要求（CVE-2026-118764, 修正 11.0.1）。開発時のみ使用
