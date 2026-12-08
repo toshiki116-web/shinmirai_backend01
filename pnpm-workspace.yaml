@@ -34,4 +34,14 @@ overrides:
   # glob: @nestjs/cli@11 が ^13 を要求（CVE-2026-118773, 修正 14.0.2）。開発時のみ使用
   glob@13: ^14.0.6
   # minimatch: @ts-morph/common@0.27（shadcn 経由）と glob@13 が ^10 を要求（CVE-2026-118764, 修正 11.0.1）。開発時のみ使用
-  minimatch@10: ^11.0.9
+  # 2026-12: 11.0.9 に CVE-2026-141514（修正 11.0.10）が出たため下限を引き上げ
+  minimatch@10: ^11.0.10
+  # 以下は 2026-12 security-check への対処。いずれも開発・ビルド時のみの依存
+  # cross-spawn: eslint / execa が ^7 を要求（CVE-2026-137197/137198/137199 Windows でのコマンド・引数注入, 修正 7.1.1）
+  cross-spawn@7: ^7.1.1
+  # terser: webpack → terser-webpack-plugin 経由（CVE-2026-140012 sourcesContent 漏えい, 修正 5.51.3）
+  terser@5: ^5.51.3
+  # minimatch: eslint@10 / typescript-estree / glob@14 などが ^11 を要求（CVE-2026-141514, 修正 11.0.10）
+  minimatch@11: ^11.0.10
+  # glob@7.2.3（jest@29 経由, CVE-2026-144291）は修正版が 14 系だけで API 非互換のため上書きしない。
+  # root/cwd に波括弧を含むパスでのみ発生・本番非実行のためリスク受容。jest 30 移行時に再評価する
