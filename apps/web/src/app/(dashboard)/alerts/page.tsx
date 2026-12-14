@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { HelpLink } from "@/components/guide/help-link"
 import { AlertTriangle, Search, Box } from "lucide-react"
 import { getAlertLevelBadge, formatDateTime, type DeviceAlert } from "@/lib/mock-data"
 import { api, ApiClientError, type AlertLevelCounts } from "@/lib/api-client"
@@ -59,7 +60,10 @@ export default function AlertsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">アラート</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight">アラート</h1>
+          <HelpLink anchor="alerts" />
+        </div>
         <p className="mt-1 text-sm text-muted-foreground">
           全{total}件のアラートを表示しています
         </p>

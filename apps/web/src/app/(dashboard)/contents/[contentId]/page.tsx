@@ -11,6 +11,7 @@ import { statusLabels, formatDate, formatFileSize, type Content } from "@/lib/mo
 import { ContentDialog } from "@/components/dialogs/content-dialog"
 import { DeleteDialog } from "@/components/dialogs/delete-dialog"
 import { SiteAssignmentDialog } from "@/components/dialogs/site-assignment-dialog"
+import { HelpLink } from "@/components/guide/help-link"
 import { api, ApiClientError } from "@/lib/api-client"
 import { useAuth } from "@/lib/auth-context"
 
@@ -230,6 +231,7 @@ export default function ContentDetailPage() {
           <div className="flex items-center gap-3">
             <Film className="h-5 w-5 text-muted-foreground" />
             <h1 className="text-2xl font-bold tracking-tight">{content.contentName}</h1>
+            <HelpLink anchor="contents" />
           </div>
           <p className="mt-0.5 font-mono text-sm text-muted-foreground">{content.contentId}</p>
         </div>

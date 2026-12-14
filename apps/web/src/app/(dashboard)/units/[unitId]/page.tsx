@@ -14,6 +14,7 @@ import { ArrowLeft, Pencil, Trash2, Wifi, WifiOff, Shield, Clock, Download, Load
 import { statusLabels, getEffectiveLicenseStatus, formatDate, formatDateTime, formatFileSize, type Unit } from "@/lib/mock-data"
 import { UnitDialog } from "@/components/dialogs/unit-dialog"
 import { DeleteDialog } from "@/components/dialogs/delete-dialog"
+import { HelpLink } from "@/components/guide/help-link"
 import { api, ApiClientError, type UnitLogFile } from "@/lib/api-client"
 import { useAuth } from "@/lib/auth-context"
 
@@ -157,6 +158,7 @@ export default function UnitDetailPage() {
         <div className="flex-1">
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold tracking-tight">{unit.unitName}</h1>
+            <HelpLink anchor="units" />
             <Badge variant={st?.variant ?? "secondary"}>{st?.label ?? unit.status}</Badge>
             {unit.connectionMode === "online" ? (
               <Badge variant="outline" className="gap-1">

@@ -13,6 +13,7 @@ import { Plus, Search, Box, Wifi, WifiOff } from "lucide-react"
 import { statusLabels, getEffectiveLicenseStatus, formatDateTime, type Unit } from "@/lib/mock-data"
 import { UnitDialog } from "@/components/dialogs/unit-dialog"
 import { DeleteDialog } from "@/components/dialogs/delete-dialog"
+import { HelpLink } from "@/components/guide/help-link"
 import { api, ApiClientError, type UnitStatusCounts } from "@/lib/api-client"
 import { useAuth } from "@/lib/auth-context"
 
@@ -72,7 +73,10 @@ export default function UnitsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">筐体管理</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight">筐体管理</h1>
+            <HelpLink anchor="units" />
+          </div>
           <p className="mt-1 text-sm text-muted-foreground">
             全{total}筐体を管理しています
           </p>

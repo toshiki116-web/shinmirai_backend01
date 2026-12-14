@@ -19,6 +19,7 @@ import { statusLabels, getEffectiveLicenseStatus, formatDate, formatDateTime, ty
 import { SiteDialog } from "@/components/dialogs/site-dialog"
 import { DeleteDialog } from "@/components/dialogs/delete-dialog"
 import { UnitDialog } from "@/components/dialogs/unit-dialog"
+import { HelpLink } from "@/components/guide/help-link"
 import { api, ApiClientError } from "@/lib/api-client"
 import { useAuth } from "@/lib/auth-context"
 
@@ -84,6 +85,7 @@ export default function SiteDetailPage() {
         <div className="flex-1">
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold tracking-tight">{site.siteName}</h1>
+            <HelpLink anchor="sites" />
             <Badge variant={st?.variant ?? "secondary"}>{st?.label ?? site.status}</Badge>
           </div>
           <p className="mt-0.5 font-mono text-sm text-muted-foreground">{site.siteId}</p>
