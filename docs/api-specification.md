@@ -653,6 +653,82 @@ S3 への PUT 完了後に呼び出し、`HeadObject` で実体・MIME・サイ�
 
 ---
 
+### 3.5.1 アラート（Alerts）
+
+筐体が `POST /api/device/alerts` で送信したアラートの閲覧（読み取りのみ）。全ロール（master / editor / viewer）が閲覧可。
+
+#### GET /api/admin/alerts
+
+**クエリ**
+
+| パラメータ | 型 | 説明 |
+| --- | --- | --- |
+| `page` / `limit` | number | ページネーション（既定 1 / 20、`limit` 最大100） |
+| `keyword` | string | アラート種別・詳細・筐体ID・筐体名で部分一致（大文字小文字無視・OR） |
+
+- 削除済み筐体のアラートは返さない。並びは `occurredAt` 降順 → `id` 降順。
+- `total` と `levelCounts` は同じ集計（level 別 groupBy）から作る。`total` は未知の level も含む全件、`levelCounts` は既知4値（`info` / `warning` / `error` / `critical`）のみ。そのため `levelCounts` の合計は `total` 以下になり得る。
+
+**レスポンス 200**
+
+```json
+{
+  "items": [
+    {
+      "id": "uuid",
+      "unitId": "UNIT-A0B1C2D3",
+      "alertType": "main_power_loss",
+      "deviceName": null,
+      "detail": "電源断を検知",
+      "level": "error",
+      "occurredAt": "2026-12-10T02:47:00.000Z",
+      "createdAt": "2026-12-10T02:47:01.000Z",
+      "unit": {
+        "unitId": "UNIT-A0B1C2D3",
+        "unitName": "1号機",
+        "site": { "siteId": "LOC-0001", "siteName": "大阪梅田店" }
+      }
+    }
+  ],
+  "total": 12,
+  "page": 1,
+  "limit": 20,
+  "levelCounts": { "info": 0, "warning": 3, "error": 8, "critical": 1 }
+}
+```
+
+### 3.5.2 利用統計（Analytics）
+
+筐体が `POST /api/device/analytics/daily` で送信した日次利用回数の集計（読み取りのみ）。全ロールが閲覧可。
+
+#### GET /api/admin/analytics
+
+クエリパラメータなし。期間は **JST の今日を含む直近14日間**固定。`recentTotal` は今日を含む直近7日間（JST）。
+
+**含める／含めない**
+- 合計（`daily` / `totalUse` / `recentTotal`）には全筐体の利用を含める（削除済み筐体・拠点未割当の筐体の過去の利用も含む）。
+- 拠点別（`sites`）には削除されていない拠点だけを出す（利用0の拠点も0で含む）。拠点未割当・削除済み拠点の筐体の分は出ない。よって拠点別の合計 ≦ 全体合計になり得る。
+- `sites` の並びは `recentTotal` 降順、同値は `siteId` 昇順。
+
+**レスポンス 200**
+
+```json
+{
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "daily": [{ "date": "2026-12-01", "total": 0 }],
+  "totalUse": 120,
+  "recentTotal": 64,
+  "sites": [
+    { "siteId": "LOC-0001", "siteName": "大阪梅田店", "total": 80, "recentTotal": 40 }
+  ]
+}
+```
+
+（`daily` は14件・日付昇順・データの無い日は0）
+
+---
+
 ### 3.6 ユーザー管理（Users）
 
 管理ユーザー（管理画面アカウント）の CRUD。**全エンドポイント `master` ロール限定**（それ以外は 403）。

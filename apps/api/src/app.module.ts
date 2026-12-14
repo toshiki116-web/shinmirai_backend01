@@ -9,6 +9,8 @@ import { RolesGuard } from './common/guards/roles.guard';
 import { HealthModule } from './health/health.module';
 import { SitesModule } from './admin/sites/sites.module';
 import { UnitsModule } from './admin/units/units.module';
+import { AlertsModule } from './admin/alerts/alerts.module';
+import { AnalyticsModule } from './admin/analytics/analytics.module';
 import { ContentsModule } from './admin/contents/contents.module';
 import { UsersModule } from './admin/users/users.module';
 import { DeviceModule } from './device/device.module';
@@ -36,6 +38,8 @@ export const LOGIN_THROTTLE_MESSAGE =
     HealthModule,
     SitesModule,
     UnitsModule,
+    AlertsModule,
+    AnalyticsModule,
     ContentsModule,
     UsersModule,
     DeviceModule,
