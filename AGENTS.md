@@ -34,7 +34,7 @@ npx nest start --watch
 - `/api/device/*` — 筐体向けAPI（device_token認証）
 - `/api/auth/login` — 管理者ログイン
 - `/api/health` — ヘルスチェック
-- `/api/docs` — Swagger UI
+- `/api/docs` — Swagger UI（開発環境のみ）
 
 ## 注意事項
 - ローカルにPostgreSQLが稼働している場合、ポート競合を避けるためDockerは5433ポートを使用
