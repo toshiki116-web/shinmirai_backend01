@@ -3,48 +3,49 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { BarChart3, TrendingUp, MapPin } from "lucide-react"
-import { mockAnalytics, mockSites } from "@/lib/mock-data"
+import { useEffect, useState } from "react"
+import { api, ApiClientError, type AnalyticsSummary } from "@/lib/api-client"
+
+const RECENT_DAYS = 7
+
+// YYYY-MM-DD から M/D を文字列分解で作る（new Date はTZでずれ得る）
+function formatMonthDay(date: string): string {
+  const [, month, day] = date.split("-")
+  return `${Number(month)}/${Number(day)}`
+}
 
 export default function AnalyticsPage() {
-  const siteStats = mockSites
-    .filter((s) => s.status !== "stopped")
-    .map((site) => {
-      const siteData = mockAnalytics.filter((a) => a.unit.site?.siteId === site.siteId)
-      const totalUse = siteData.reduce((sum, a) => sum + a.useCount, 0)
-      const last7 = siteData.filter((a) => {
-        const d = new Date(a.targetDate)
-        const now = new Date("2026-06-01")
-        return (now.getTime() - d.getTime()) / 86400000 <= 7
+  const [summary, setSummary] = useState<AnalyticsSummary | null>(null)
+  const [error, setError] = useState("")
+
+  useEffect(() => {
+    let ignore = false
+    api
+      .getAnalytics()
+      .then((data) => {
+        if (!ignore) setSummary(data)
       })
-      const last7Total = last7.reduce((sum, a) => sum + a.useCount, 0)
-      return { ...site, totalUse, last7Total }
-    })
-    .sort((a, b) => b.last7Total - a.last7Total)
+      .catch((err) => {
+        if (!ignore) setError(err instanceof ApiClientError ? err.message : "利用統計の取得に失敗しました")
+      })
+    return () => {
+      ignore = true
+    }
+  }, [])
 
-  const totalUsage = mockAnalytics.reduce((sum, a) => sum + a.useCount, 0)
-  const last7Usage = mockAnalytics
-    .filter((a) => {
-      const d = new Date(a.targetDate)
-      const now = new Date("2026-06-01")
-      return (now.getTime() - d.getTime()) / 86400000 <= 7
-    })
-    .reduce((sum, a) => sum + a.useCount, 0)
-
-  const dateRange: string[] = []
-  for (let i = 13; i >= 0; i--) {
-    const d = new Date(2026, 4, 19 + (13 - i))
-    dateRange.push(d.toISOString().split("T")[0])
+  if (error) {
+    return (
+      <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+        {error}
+      </div>
+    )
+  }
+  if (!summary) {
+    return <p className="py-10 text-center text-sm text-muted-foreground">読み込み中...</p>
   }
 
-  const dailyTotals = dateRange.map((date) => ({
-    date,
-    label: `${new Date(date).getMonth() + 1}/${new Date(date).getDate()}`,
-    total: mockAnalytics
-      .filter((a) => a.targetDate === date)
-      .reduce((sum, a) => sum + a.useCount, 0),
-  }))
-
-  const maxDaily = Math.max(...dailyTotals.map((d) => d.total), 1)
+  const { totalUse: totalUsage, recentTotal: last7Usage, daily, sites: siteStats } = summary
+  const maxDaily = Math.max(...daily.map((d) => d.total), 1)
 
   return (
     <div className="space-y-6">
@@ -84,7 +85,7 @@ export default function AnalyticsPage() {
               <BarChart3 className="h-6 w-6 text-chart-4" />
             </div>
             <div>
-              <p className="text-2xl font-bold">{Math.round(last7Usage / 7)}</p>
+              <p className="text-2xl font-bold">{Math.round(last7Usage / RECENT_DAYS)}</p>
               <p className="text-sm text-muted-foreground">日平均（7日間）</p>
             </div>
           </CardContent>
@@ -97,7 +98,7 @@ export default function AnalyticsPage() {
         </CardHeader>
         <CardContent>
           <div className="flex items-end gap-1.5" style={{ height: "200px" }}>
-            {dailyTotals.map((day) => (
+            {daily.map((day) => (
               <div key={day.date} className="group relative flex flex-1 flex-col items-center justify-end h-full">
                 <div className="absolute -top-6 hidden rounded bg-foreground px-2 py-1 text-xs text-background group-hover:block">
                   {day.total}回
@@ -106,7 +107,7 @@ export default function AnalyticsPage() {
                   className="w-full rounded-t bg-primary/80 transition-colors group-hover:bg-primary"
                   style={{ height: `${(day.total / maxDaily) * 100}%`, minHeight: "4px" }}
                 />
-                <span className="mt-2 text-[10px] text-muted-foreground">{day.label}</span>
+                <span className="mt-2 text-[10px] text-muted-foreground">{formatMonthDay(day.date)}</span>
               </div>
             ))}
           </div>
@@ -120,7 +121,7 @@ export default function AnalyticsPage() {
         <CardContent>
           <div className="space-y-4">
             {siteStats.map((site, i) => {
-              const maxVal = Math.max(...siteStats.map((s) => s.last7Total), 1)
+              const maxVal = Math.max(...siteStats.map((s) => s.recentTotal), 1)
               const barColors = [
                 "bg-primary",
                 "bg-chart-2",
@@ -135,19 +136,19 @@ export default function AnalyticsPage() {
                     <div className="flex items-center gap-2">
                       <MapPin className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{site.siteName}</span>
-                      {i === 0 && (
+                      {i === 0 && site.recentTotal > 0 && (
                         <Badge variant="default" className="text-[10px]">1位</Badge>
                       )}
                     </div>
                     <div className="text-right">
-                      <span className="text-sm font-bold">{site.last7Total.toLocaleString()}</span>
+                      <span className="text-sm font-bold">{site.recentTotal.toLocaleString()}</span>
                       <span className="ml-1 text-xs text-muted-foreground">回/7日</span>
                     </div>
                   </div>
                   <div className="h-3 rounded-full bg-secondary">
                     <div
                       className={`h-3 rounded-full transition-all ${barColors[i % barColors.length]}`}
-                      style={{ width: `${(site.last7Total / maxVal) * 100}%` }}
+                      style={{ width: `${(site.recentTotal / maxVal) * 100}%` }}
                     />
                   </div>
                 </div>

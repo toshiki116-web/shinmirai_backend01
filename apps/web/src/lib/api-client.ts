@@ -1,3 +1,5 @@
+import type { DeviceAlert } from "./mock-data"
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api"
 const ACCESS_TOKEN_KEY = "sinmirai_token"
 const REFRESH_TOKEN_KEY = "sinmirai_refresh_token"
@@ -55,6 +57,30 @@ export type UnitStatusCounts = {
   warning: number
   stop: number
   maintenance: number
+}
+
+export type AlertLevelCounts = {
+  info: number
+  warning: number
+  error: number
+  critical: number
+}
+
+export type AlertsResponse = {
+  items: DeviceAlert[]
+  total: number
+  page: number
+  limit: number
+  levelCounts: AlertLevelCounts
+}
+
+export type AnalyticsSummary = {
+  from: string
+  to: string
+  daily: { date: string; total: number }[]
+  totalUse: number
+  recentTotal: number
+  sites: { siteId: string; siteName: string; total: number; recentTotal: number }[]
 }
 
 export class ApiClientError extends Error {
@@ -274,6 +300,16 @@ export const api = {
     request<any>(`/admin/units/${unitId}/license`, { method: "PATCH", body: JSON.stringify(data) }),
   deleteUnit: (unitId: string) =>
     request<any>(`/admin/units/${unitId}`, { method: "DELETE" }),
+
+  // アラート・利用統計
+  getAlerts: (params?: { page?: number; limit?: number; keyword?: string }) => {
+    const q = new URLSearchParams()
+    if (params?.page) q.set("page", String(params.page))
+    if (params?.limit) q.set("limit", String(params.limit))
+    if (params?.keyword) q.set("keyword", params.keyword)
+    return request<AlertsResponse>(`/admin/alerts?${q}`)
+  },
+  getAnalytics: () => request<AnalyticsSummary>("/admin/analytics"),
 
   // コンテンツ
   getContents: (params?: { page?: number; limit?: number; keyword?: string; deliveryType?: string; statusCategory?: string }) => {
