@@ -26,10 +26,10 @@
 | --- | --- |
 | Base URL（本番） | `https://fhwm.jp/api` |
 | Base URL（ローカル開発） | `http://localhost:3000/api` |
-| Swagger UI（本番） | `https://fhwm.jp/api/docs` |
+| Swagger UI（開発環境のみ） | `http://localhost:{API_PORT}/api/docs`。本番では無効 |
 | Content-Type | `application/json; charset=utf-8` |
 | タイムゾーン | レスポンス日時は ISO 8601（UTC） |
-| CORS | 本番は `CORS_ORIGIN=https://fhwm.jp`、`credentials: true` |
+| CORS | 本番は `CORS_ORIGIN=https://fhwm.jp`、`credentials: true`。未設定だと本番は起動エラー（`*` も不可） |
 
 ### 2.2 統一レスポンス形式
 
@@ -964,7 +964,7 @@ S3アップロード済みログファイルを検証し、DBへメタデータ�
 - **論理削除**: 一覧取得では自動除外される。管理画面で「削除済みを含めて表示」する機能が必要な場合は API 拡張が必要（現状未対応）。
 - **認証トークン**: アクセストークンは 15分、リフレッシュトークンは 7日。リフレッシュはローテーション方式（旧トークン即時失効）のため、フロントは `refresh` レスポンスの新トークンへ必ず差し替えること。
 - **ユーザー管理 API**: `master` ロール専用。最後の有効な master を無効化・降格できないガードあり。
-- **Swagger UI**: `GET /api/docs` で OpenAPI 3 の対話型ドキュメントが参照可能。最新仕様はこちらが正となる。
+- **Swagger UI**: `GET /api/docs` で OpenAPI 3 の対話型ドキュメントが参照可能。開発環境で参照可能。本番では無効。外部共有は本仕様書で行う。
 
 ---
 
