@@ -18,7 +18,7 @@ export function GuideChapter({
   id: string
   title: string
   icon: LucideIcon
-  lead: string
+  lead?: string
   children: ReactNode
 }) {
   return (
@@ -29,7 +29,7 @@ export function GuideChapter({
         </div>
         <h2 className="text-xl font-bold">{title}</h2>
       </div>
-      <p className="mt-2 text-sm leading-7 text-muted-foreground">{lead}</p>
+      {lead && <p className="mt-2 text-sm leading-7 text-muted-foreground">{lead}</p>}
       <div className="mt-4 space-y-4">{children}</div>
     </section>
   )

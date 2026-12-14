@@ -14,7 +14,7 @@ const LIST = "list-disc space-y-2 pl-5"
 
 export function FaqChapter() {
   return (
-    <GuideChapter id="faq" title="よくある質問" icon={MessageCircleQuestion} lead="困ったときはここを確認してください。">
+    <GuideChapter id="faq" title="よくある質問" icon={MessageCircleQuestion}>
       <Faq q="「筐体を追加」や「編集」のボタンが見当たりません。">
         <p>閲覧者のロールでは、登録・編集・削除のボタンは表示されません。操作が必要な場合はマスターに権限の変更を依頼してください。</p>
       </Faq>

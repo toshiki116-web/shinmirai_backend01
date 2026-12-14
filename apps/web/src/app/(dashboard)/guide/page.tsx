@@ -1,9 +1,10 @@
 "use client"
 
-import { BookOpen } from "lucide-react"
+import { BookOpen, Info } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useAuth } from "@/lib/auth-context"
 import {
+  GuideChapter,
   GuideList,
   LevelBadge as L,
   PermissionBadge,
@@ -43,12 +44,13 @@ const GUIDE_TOC = [
 
 function IntroChapter() {
   return (
-    <section id="intro" className="scroll-mt-6">
-      <h2 className="text-xl font-bold">はじめに</h2>
-      <p className="mt-2 text-sm leading-7 text-muted-foreground">
-        このガイドでは、シン・ミライ人間洗濯機の管理コンソールでできることと、その手順を画面ごとに説明します。各画面の見出し横にある「?」からも、その画面の説明へ移動できます。
-      </p>
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
+    <GuideChapter
+      id="intro"
+      title="はじめに"
+      icon={Info}
+      lead="このガイドでは、シン・ミライ人間洗濯機の管理コンソールでできることと、その手順を画面ごとに説明します。各画面の見出し横にある「?」からも、その画面の説明へ移動できます。"
+    >
+      <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader>
             <CardTitle className="text-base font-semibold">用語</CardTitle>
@@ -97,7 +99,7 @@ function IntroChapter() {
           </CardContent>
         </Card>
       </div>
-    </section>
+    </GuideChapter>
   )
 }
 
