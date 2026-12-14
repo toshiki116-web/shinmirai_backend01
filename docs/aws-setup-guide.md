@@ -1,5 +1,36 @@
 # AWS環境構築手順書 — シン・ミライ人間洗濯機
 
+> [!WARNING]
+> **この文書は廃止済みの旧構成（東京 ap-northeast-1・App Runner）の記録です。今の本番構成とは違います。**
+> 本番は 2026-06-03 に大阪（ap-northeast-3）の **自前 ALB ＋ ECS Fargate** へ移行し、東京の環境はすべて削除済みです。
+> 下の「旧構成の手順」は経緯の記録として残しています。今の環境の構築・デプロイには使わないでください。
+> 特に、**ECR に push しても自動ではデプロイされません**（App Runner の自動デプロイはありません）。
+
+## 現在の本番構成（2026-12-14 時点・AWS から読み取って確認）
+
+| 項目 | 内容 |
+|---|---|
+| リージョン | ap-northeast-3（大阪） |
+| URL | `https://fhwm.jp`（Route 53 → ALB。HTTP は HTTPS へリダイレクト） |
+| ALB | `sinmirai-alb`。443 で `/api/*` → `sinmirai-api-tg`（ヘルスチェック `/api/health`）、それ以外 → `sinmirai-web-tg`（ヘルスチェック `/login`） |
+| ECS | クラスタ `sinmirai`、サービス `sinmirai-api`・`sinmirai-web`（Fargate、0.25 vCPU / 0.5GB、コンテナ名 `Main`） |
+| タスク定義 | `sinmirai-api:8`・`sinmirai-web:1`。どちらも ECR の `:latest` イメージを参照する |
+| ECR | `sinmirai/api`・`sinmirai/web` |
+| RDS | `sinmirai-db`（PostgreSQL 15・db.t4g.micro・20GB・非公開） |
+| S3 | `sinmirai-contents-741448957802-apne3`（動画コンテンツ）、`sinmirai-logs-741448957802-apne3`（筐体ログ） |
+| CloudFront | `E1SMVXC1HULDKW`（動画コンテンツの署名付き配信） |
+| Secrets Manager | `sinmirai/prod/database-url`・`jwt-secret`・`admin-initial-password`・`cloudfront-private-key` |
+| ログ | CloudWatch Logs `/aws/ecs/sinmirai/api`・`/aws/ecs/sinmirai/web` |
+
+- **DB マイグレーション**: api コンテナの起動時に自動で実行されます（Dockerfile の CMD が `prisma migrate deploy` → `seed-prod.js` → `node dist/main` の順に実行）。
+- **web の API の URL**: `NEXT_PUBLIC_API_URL=https://fhwm.jp/api` をビルド時に埋め込みます。ドメインを変えたら web の再ビルドが必要です。
+- **デプロイ**: イメージを build して ECR の `:latest` に push し、稼働中のタスク定義のまま `aws ecs update-service --force-new-deployment` を実行します。手順・判定・ロールバックは `docs/features/security-check-2026-12-node-22.23.5-and-deps-plan.md` の §5 を参照してください（タスク定義のリビジョンは決め打ちせず、稼働中のものを確認して使う）。
+- **環境の構築の経緯**: `docs/migration/osaka-migration-plan.md`（東京からの移行）、`docs/migration/https-setup-plan.md`（HTTPS・独自ドメイン）
+
+---
+
+# 旧構成の手順（廃止済み・記録用）
+
 ## 構成概要
 
 | サービス | 用途 | スペック |
