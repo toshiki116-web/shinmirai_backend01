@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { HelpLink } from "@/components/guide/help-link"
 import { MapPin, Box, Film, AlertTriangle } from "lucide-react"
 import { api, ApiClientError, type AlertsResponse, type AnalyticsSummary, type UnitStatusCounts } from "@/lib/api-client"
 import { getAlertLevelBadge, formatDateTime } from "@/lib/mock-data"
@@ -103,7 +104,10 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">ダッシュボード</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight">ダッシュボード</h1>
+          <HelpLink anchor="dashboard" />
+        </div>
         <p className="mt-1 text-sm text-muted-foreground">
           システム全体の稼働状況を確認できます
         </p>

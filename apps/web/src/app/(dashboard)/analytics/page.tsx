@@ -2,6 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { HelpLink } from "@/components/guide/help-link"
 import { BarChart3, TrendingUp, MapPin } from "lucide-react"
 import { useEffect, useState } from "react"
 import { api, ApiClientError, type AnalyticsSummary } from "@/lib/api-client"
@@ -50,7 +51,10 @@ export default function AnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">利用統計</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight">利用統計</h1>
+          <HelpLink anchor="analytics" />
+        </div>
         <p className="mt-1 text-sm text-muted-foreground">
           筐体の利用状況をグラフで確認できます
         </p>

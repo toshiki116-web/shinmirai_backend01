@@ -13,6 +13,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarFooter,
+  useSidebar,
 } from "@/components/ui/sidebar"
 import {
   LayoutDashboard,
@@ -25,6 +26,7 @@ import {
   Droplets,
   LogOut,
   Users,
+  BookOpen,
 } from "lucide-react"
 import { useAuth } from "@/lib/auth-context"
 
@@ -44,6 +46,7 @@ const navMonitor = [
 export function AppSidebar() {
   const pathname = usePathname()
   const { admin, logout } = useAuth()
+  const { setOpenMobile } = useSidebar()
   const canManageUsers = admin?.role === "master"
 
   return (
@@ -121,6 +124,16 @@ export function AppSidebar() {
 
       <SidebarFooter className="border-t border-sidebar-border p-3">
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              render={<Link href="/guide" />}
+              isActive={pathname === "/guide"}
+              onClick={() => setOpenMobile(false)}
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>操作ガイド</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton
               className="text-sidebar-foreground/60 hover:text-sidebar-foreground"

@@ -13,6 +13,7 @@ import { Plus, Search, MapPin } from "lucide-react"
 import { statusLabels, formatDate, type Site } from "@/lib/mock-data"
 import { SiteDialog } from "@/components/dialogs/site-dialog"
 import { DeleteDialog } from "@/components/dialogs/delete-dialog"
+import { HelpLink } from "@/components/guide/help-link"
 import { api, ApiClientError } from "@/lib/api-client"
 import { useAuth } from "@/lib/auth-context"
 
@@ -50,7 +51,10 @@ export default function SitesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">拠点管理</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight">拠点管理</h1>
+            <HelpLink anchor="sites" />
+          </div>
           <p className="mt-1 text-sm text-muted-foreground">
             全{total}拠点を管理しています
           </p>

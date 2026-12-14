@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { HelpLink } from "@/components/guide/help-link"
 import { Wifi, WifiOff, Box, MapPin } from "lucide-react"
 import { statusLabels, type Site, type Unit } from "@/lib/mock-data"
 import { api, ApiClientError } from "@/lib/api-client"
@@ -58,7 +59,10 @@ export default function MonitoringPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">稼働状況</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight">稼働状況</h1>
+          <HelpLink anchor="monitoring" />
+        </div>
         <p className="mt-1 text-sm text-muted-foreground">
           全筐体のリアルタイム稼働状況を監視しています
         </p>

@@ -13,6 +13,7 @@ import { Plus, Search, Film, MapPin } from "lucide-react"
 import { statusLabels, formatDate, formatFileSize, type Content } from "@/lib/mock-data"
 import { ContentDialog } from "@/components/dialogs/content-dialog"
 import { DeleteDialog } from "@/components/dialogs/delete-dialog"
+import { HelpLink } from "@/components/guide/help-link"
 import { api, ApiClientError } from "@/lib/api-client"
 import { useAuth } from "@/lib/auth-context"
 
@@ -50,7 +51,10 @@ export default function ContentsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">コンテンツ管理</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight">コンテンツ管理</h1>
+            <HelpLink anchor="contents" />
+          </div>
           <p className="mt-1 text-sm text-muted-foreground">
             全{total}コンテンツを管理しています
           </p>

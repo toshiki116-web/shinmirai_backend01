@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { HelpLink } from "@/components/guide/help-link"
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table"
@@ -185,7 +186,10 @@ export default function UsersPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">ユーザー管理</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight">ユーザー管理</h1>
+            <HelpLink anchor="users" />
+          </div>
           <p className="mt-1 text-sm text-muted-foreground">
             全{total}ユーザー / 有効{activeCount}ユーザー
           </p>
